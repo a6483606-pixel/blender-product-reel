@@ -1,6 +1,6 @@
 ---
 name: blender-product-reel
-description: Turns a link to a social page, reel or shop into a finished vertical product reel (Instagram Reels, YouTube Shorts, TikTok) made in Blender, from studying which videos work in that niche, through concept, 3D modelling, realistic textures and light, camera moves, render, captions and sound, to a checked MP4 and an optional pitch email. Use it whenever someone shares an Instagram/YouTube/TikTok page or a product link and wants "a video like this but better", a 3D or CGI ad, a product animation, a Blender commercial, a sample reel to win a client, or asks to analyse a page's niche and make content for it, even if they don't mention Blender or the word "skill". Also use it to change a reel made this way (new shot, earlier price, more realism, different product).
+description: Turns a link to a social page, reel or shop into a finished vertical product reel (Instagram Reels, YouTube Shorts, TikTok) made in Blender, from studying which videos work in that niche, through concept, modelling from real photos, realistic city or room scenes, textures and light, camera moves, render, captions and sound effects, to a checked MP4 and an optional pitch email. Use it whenever someone shares an Instagram/YouTube/TikTok page or a product link and wants "a video like this but better", a 3D or CGI ad, a product animation, a Blender commercial, a sample reel to win a client, or asks to analyse a page's niche and make content for it, even if they don't mention Blender or the word "skill". Also use it to change a reel made this way (new shot, earlier price, more realism, different product).
 ---
 
 # Blender product reel
@@ -39,7 +39,11 @@ python reel.py sheet test
 ```
 `new` copies the kit and a working 5 second sample. Rewrite `scene.py` for the product and `reel.json` for captions, sound and planned cuts. Read `references/blender-craft.md` before modelling: it holds the kit's functions, the order in which realism pays off, and mistakes that cost hours.
 
-`examples/car-accessory/` is a complete 16 second reel: a drone shot over a city that dives through a car's glass roof to a dashboard button, a hologram scan, an x-ray shot and an end card. Borrow from it when the job needs a street, buildings, trees, traffic, a car interior, volumetric light or an outside-to-inside camera move. Its README says which file holds what.
+**Photos before polygons.** Look up real photos of every single thing you are about to model (product, car, building, street, roof) and model from those, never from memory. Then climb the upgrade ladder in `references/realism.md`: base, procedural instancing, PBR textures, emissive bloom, colour grading, path tracing. One step at a time, same camera, one saved picture per step, so the user can see and compare what each step adds. Read that file whenever the product needs a place around it or someone asks for more realism.
+
+`examples/night-street/` is a 17.5 second reel: a one-take fall from a roof down a rainy city street, parts locking on in mid-air, a water impact, a power cut that proves the glow, and a price page. Borrow from it for rain, wet roads, buildings with real rooms behind the glass, traffic, splashes and flying assembly.
+
+`examples/car-accessory/` is a complete 16 second reel: a drone shot over a city that dives through a car's glass roof to a dashboard button, a hologram scan, an x-ray shot and an end card. Borrow from it when the job needs a street, buildings, trees, traffic, a car interior, volumetric light or an outside-to-inside camera move. Each README says which file holds what.
 
 Build the product first and compare it with the real photos from the same angle. Everything else may be simplified; the product may not. Never change its design unless asked.
 
@@ -57,10 +61,11 @@ Run the render in the background; one GPU render at a time. People like watching
 
 ### 6. Finish and check
 ```
+python reel.py sfx get                # real sound effects named in reel.json (free, CC0)
 python reel.py finish
 python reel.py check
 ```
-Read `references/deliver.md`. `check` finds missing frames, silence and jumps that aren't planned cuts. Then open `check_sheet.png` yourself and look for covered faces, unreadable captions and a dark product. If a shot isn't good enough, re-render that shot and say so; a later good reel beats an on-time weak one. Keep every sent version (`reel_v1.mp4`, `reel_v2.mp4`).
+Read `references/deliver.md`. `check` finds missing frames, silence, wrong loudness and jumps that aren't planned. List intended light flashes in `flashes` and intended blackouts in `dark` (`[[244, 338]]`) in `reel.json`, but only after looking at those frames. Then open `check_sheet.png` yourself and look for covered faces, unreadable captions and a dark product. If a shot isn't good enough, re-render that shot and say so; a later good reel beats an on-time weak one. Keep every sent version (`reel_v1.mp4`, `reel_v2.mp4`).
 
 ### 7. Hand over
 Send the file and say what's in it, what is a guess, and what the owner must confirm before posting. You can't hear, so say the sound needs a listen. If the reel is a pitch, `references/deliver.md` has the email.
@@ -74,6 +79,7 @@ Work out which frames a change touches and re-render only those. A caption, pric
 ## Honesty, because this is advertising
 
 - Show only what the product really does. If the video claims something nobody has confirmed (a light turning on, a fit, a size), ask, and repeat the open question at hand-over until it's answered.
+- Every fact on the end page (models it fits, phone, delivery, price) must come from the shop's own posts; go back and check before the final render. No price found? Write "DM for price", never a guess.
 - Illustrative views (x-ray, internals) are fine; say they're illustrative.
 - Realistic CGI can pass for real footage, so suggest a short "3D animation" note in the post.
 - Study other people's reels for what works; don't copy their footage, music or design. Leave car makers' and other companies' logos out unless the user has the right to use them.
