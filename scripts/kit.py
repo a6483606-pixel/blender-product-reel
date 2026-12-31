@@ -385,3 +385,42 @@ def save(name='scene.blend'):
     apply_interp()
     marks = sorted(sc.timeline_markers, key=lambda k: k.frame); assert marks and marks[0].frame == 1, 'the first cam() must start at frame 1'
     sc.camera = marks[0].camera; sc.frame_set(1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, name))
+
+# ---------- big scenes: thousands of copies, lit windows ----------
+def scatter(name, objs, pts, rot=0, size=1, idx=None, parent=None):
+    """procedural instancing (geometry nodes): one point per copy, the graphics card keeps each variant only once.
+    objs: the variants, they leave the scene. pts: n x 3. rot: z angle per copy or n x 3. size: per copy. idx: which variant (default random)."""
+    import numpy as np
+    c = bpy.data.collections.new(name+'Set')
+    for i, o in enumerate(objs):
+        o.name = f'{name}_{i:02d}'                       # the variant order follows the names
+        for q in list(o.users_collection): q.objects.unlink(o)
+        c.objects.link(o); o.location = (0, 0, 0)
+    pts = np.asarray(pts, np.float32).reshape(-1, 3); n = len(pts); me = bpy.data.meshes.new(name); me.vertices.add(n); me.vertices.foreach_set('co', pts.ravel())
+    r = np.zeros((n, 3), np.float32); rot = np.asarray(rot, np.float32)
+    if rot.ndim == 2: r[:] = rot
+    else: r[:, 2] = rot
+    s = np.asarray(size, np.float32); s = np.broadcast_to(s.reshape(n, -1) if s.ndim else s, (n, 3)).copy()
+    for nm, v in (('rot', r), ('siz', s)): me.attributes.new(nm, 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', v.ravel())
+    me.attributes.new('idx', 'INT', 'POINT').data.foreach_set('value', np.random.default_rng(1).integers(0, len(objs), n).astype(np.int32) if idx is None else np.asarray(idx, np.int32))
+    o = link(bpy.data.objects.new(name, me), parent); g = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    for io in ('INPUT', 'OUTPUT'): g.interface.new_socket('Geometry', in_out=io, socket_type='NodeSocketGeometry')
+    N, L = g.nodes, g.links; gi, go, ci, ip = (N.new(k) for k in ('NodeGroupInput', 'NodeGroupOutput', 'GeometryNodeCollectionInfo', 'GeometryNodeInstanceOnPoints'))
+    ci.inputs['Collection'].default_value = c; ci.inputs['Separate Children'].default_value = True; ci.inputs['Reset Children'].default_value = True; ip.inputs['Pick Instance'].default_value = True
+    def at(nm, ty): q = N.new('GeometryNodeInputNamedAttribute'); q.data_type = ty; q.inputs[0].default_value = nm; return q.outputs[0]
+    er = N.new('FunctionNodeEulerToRotation'); L.new(at('rot', 'FLOAT_VECTOR'), er.inputs[0])
+    for a, b in ((gi.outputs[0], ip.inputs['Points']), (ci.outputs[0], ip.inputs['Instance']), (at('idx', 'INT'), ip.inputs['Instance Index']), (er.outputs[0], ip.inputs['Rotation']), (at('siz', 'FLOAT_VECTOR'), ip.inputs['Scale']), (ip.outputs[0], go.inputs[0])): L.new(a, b)
+    o.modifiers.new('GN', 'NODES').node_group = g; return o
+
+def glow(name, col, e, rand=0, off=0, cool=.32, base=(.3, .3, .3)):
+    """glowing material for lamps and windows. On scattered copies each one differs: rand = brightness spread, off = share that is dark, cool = share with cold light"""
+    m = mat(name, base, .6); T = m.node_tree; b = bsdf(m); b.inputs['Emission Color'].default_value = (*col, 1); b.inputs['Emission Strength'].default_value = e
+    if rand or off:
+        def math_(op, *a):
+            q = T.nodes.new('ShaderNodeMath'); q.operation = op
+            for i, v in enumerate(a): T.links.new(v, q.inputs[i]) if hasattr(v, 'links') else setattr(q.inputs[i], 'default_value', v)
+            return q.outputs[0]
+        r = T.nodes.new('ShaderNodeObjectInfo').outputs['Random']; v = math_('MULTIPLY', math_('MULTIPLY_ADD', math_('FRACT', math_('MULTIPLY', r, 7.31)), rand, 1-rand/2), e)
+        T.links.new(math_('MULTIPLY', v, math_('GREATER_THAN', r, off)), b.inputs['Emission Strength'])
+        x = T.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; T.links.new(math_('GREATER_THAN', math_('FRACT', math_('MULTIPLY', r, 23.7)), 1-cool), x.inputs[0]); x.inputs[6].default_value = (*col, 1); x.inputs[7].default_value = (.62, .80, 1, 1); T.links.new(x.outputs[2], b.inputs['Emission Color'])
+    return m
