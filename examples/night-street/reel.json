@@ -1,0 +1,671 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "end_frame": 525,
+ "cuts": [
+  226,
+  376,
+  451
+ ],
+ "no_blur": [
+  225,
+  226,
+  375,
+  376
+ ],
+ "captions": [
+  {
+   "from": 0.12,
+   "to": 1.95,
+   "y": 330,
+   "size": 112,
+   "text": "Your car key\nis [naked.](#FF4B3E)"
+  },
+  {
+   "from": 5.1,
+   "to": 6.7,
+   "y": 1640,
+   "size": 128,
+   "text": "Suit up."
+  },
+  {
+   "from": 8.85,
+   "to": 11.1,
+   "y": 330,
+   "size": 108,
+   "text": "Glows\nin the [dark.](#5DFFB0)"
+  },
+  {
+   "from": 12.65,
+   "to": 14.95,
+   "y": 240,
+   "size": 110,
+   "text": "Metal [key case](#5CC8F0)"
+  },
+  {
+   "from": 13.1,
+   "to": 14.95,
+   "y": 350,
+   "size": 58,
+   "text": "Fits model A, B, C"
+  },
+  {
+   "from": 13.7,
+   "to": 14.95,
+   "y": 1600,
+   "size": 76,
+   "text": "DM [@yourshop](#FFD21E)"
+  },
+  {
+   "from": 15.15,
+   "to": 17.5,
+   "y": 215,
+   "size": 104,
+   "text": "Metal [Key Case](#5CC8F0)"
+  },
+  {
+   "from": 15.5,
+   "to": 17.5,
+   "y": 375,
+   "size": 128,
+   "color": "#FFD21E",
+   "text": "Rs 000"
+  },
+  {
+   "from": 15.8,
+   "to": 17.5,
+   "y": 505,
+   "size": 50,
+   "text": "Model A  •  Model B  •  Model C"
+  },
+  {
+   "from": 16.1,
+   "to": 17.5,
+   "y": 1590,
+   "size": 88,
+   "text": "DM [@yourshop](#FFD21E)"
+  },
+  {
+   "from": 16.3,
+   "to": 17.5,
+   "y": 1695,
+   "size": 54,
+   "text": "yourshop.in"
+  }
+ ],
+ "sound": [
+  {
+   "type": "ambience",
+   "at": 0,
+   "gain": 0.085,
+   "lo": 1200,
+   "hi": 9000,
+   "len": 7.6
+  },
+  {
+   "type": "ambience",
+   "at": 0,
+   "gain": 0.3,
+   "lo": 60,
+   "hi": 420,
+   "len": 2.4
+  },
+  {
+   "type": "file",
+   "id": "foley-plastic-slide",
+   "at": 0.55,
+   "gain": 0.668
+  },
+  {
+   "type": "file",
+   "id": "foley-plastic-slide",
+   "at": 0.95,
+   "gain": 0.944
+  },
+  {
+   "type": "file",
+   "id": "impact-light-hard",
+   "at": 1.36,
+   "gain": 1.334
+  },
+  {
+   "type": "chime",
+   "at": 1.36,
+   "gain": 0.1,
+   "notes": [
+    3150,
+    4730,
+    6310
+   ],
+   "len": 0.1
+  },
+  {
+   "type": "file",
+   "id": "impact-light-firm",
+   "at": 1.52,
+   "gain": 0.75,
+   "pan": 0.2
+  },
+  {
+   "type": "chime",
+   "at": 1.52,
+   "gain": 0.06,
+   "notes": [
+    2890,
+    5230,
+    7010
+   ],
+   "len": 0.07
+  },
+  {
+   "type": "file",
+   "id": "whoosh-slow-hard",
+   "at": 2.05,
+   "gain": 1.884
+  },
+  {
+   "type": "file",
+   "id": "faller-4s-soft",
+   "at": 1.62,
+   "gain": 0.668
+  },
+  {
+   "type": "ambience",
+   "at": 1.9,
+   "gain": 0.2,
+   "lo": 150,
+   "hi": 2300,
+   "len": 3.4
+  },
+  {
+   "type": "beat",
+   "at": 2.0,
+   "gain": 0.3,
+   "bpm": 150,
+   "len": 3.1
+  },
+  {
+   "type": "pad",
+   "at": 2.0,
+   "gain": 0.07,
+   "len": 3.4
+  },
+  {
+   "type": "file",
+   "id": "bass-808-short",
+   "at": 2.02,
+   "gain": 1.059
+  },
+  {
+   "type": "file",
+   "id": "whoosh-fast-medium",
+   "at": 3.54,
+   "gain": 1.334,
+   "pan": -0.5
+  },
+  {
+   "type": "file",
+   "id": "whoosh-fast-medium",
+   "at": 4.04,
+   "gain": 1.334,
+   "pan": 0.5
+  },
+  {
+   "type": "file",
+   "id": "whoosh-fast-medium",
+   "at": 4.59,
+   "gain": 1.496,
+   "pan": -0.3
+  },
+  {
+   "type": "file",
+   "id": "whoosh-fast-medium",
+   "at": 5.0,
+   "gain": 1.189,
+   "pan": 0.4
+  },
+  {
+   "type": "file",
+   "id": "riser-2s-soft",
+   "at": 5.05,
+   "gain": 1.059
+  },
+  {
+   "type": "file",
+   "id": "bass-sub-drop-medium",
+   "at": 5.05,
+   "gain": 1.189
+  },
+  {
+   "type": "pad",
+   "at": 5.0,
+   "gain": 0.08,
+   "len": 2.4
+  },
+  {
+   "type": "boom",
+   "at": 5.05,
+   "gain": 0.2
+  },
+  {
+   "type": "file",
+   "id": "whoosh-fast-soft",
+   "at": 5.7,
+   "gain": 1.496,
+   "pan": -0.2
+  },
+  {
+   "type": "file",
+   "id": "impact-medium-soft",
+   "at": 5.83,
+   "gain": 1.884
+  },
+  {
+   "type": "file",
+   "id": "click-latch-medium",
+   "at": 5.84,
+   "gain": 1.496
+  },
+  {
+   "type": "file",
+   "id": "whoosh-fast-medium",
+   "at": 6.08,
+   "gain": 0.944,
+   "pan": 0.2
+  },
+  {
+   "type": "file",
+   "id": "impact-heavy-hard",
+   "at": 6.23,
+   "gain": 1.884
+  },
+  {
+   "type": "file",
+   "id": "cinematic-metal-big",
+   "at": 6.23,
+   "gain": 1.059,
+   "cut": 0.95
+  },
+  {
+   "type": "file",
+   "id": "mechanical-latch-heavy",
+   "at": 6.23,
+   "gain": 1.679
+  },
+  {
+   "type": "boom",
+   "at": 5.83,
+   "gain": 0.22
+  },
+  {
+   "type": "boom",
+   "at": 6.23,
+   "gain": 0.3
+  },
+  {
+   "type": "boom",
+   "at": 6.93,
+   "gain": 0.35
+  },
+  {
+   "type": "file",
+   "id": "mechanical-ratchet-light",
+   "at": 6.33,
+   "gain": 1.059
+  },
+  {
+   "type": "file",
+   "id": "click-latch-firm",
+   "at": 6.53,
+   "gain": 3.35,
+   "pan": -0.4
+  },
+  {
+   "type": "file",
+   "id": "click-latch-firm",
+   "at": 6.583,
+   "gain": 3.35,
+   "pan": 0.4
+  },
+  {
+   "type": "file",
+   "id": "click-latch-firm",
+   "at": 6.637,
+   "gain": 3.35,
+   "pan": -0.4
+  },
+  {
+   "type": "file",
+   "id": "click-latch-firm",
+   "at": 6.69,
+   "gain": 3.35,
+   "pan": 0.4
+  },
+  {
+   "type": "file",
+   "id": "foley-fabric-slide",
+   "at": 6.62,
+   "gain": 1.189
+  },
+  {
+   "type": "file",
+   "id": "swish-hard",
+   "at": 6.8,
+   "gain": 1.059
+  },
+  {
+   "type": "file",
+   "id": "mechanical-lock-light",
+   "at": 6.93,
+   "gain": 1.884
+  },
+  {
+   "type": "file",
+   "id": "click-clip-firm",
+   "at": 6.93,
+   "gain": 1.884
+  },
+  {
+   "type": "file",
+   "id": "impact-heavy-firm",
+   "at": 6.94,
+   "gain": 1.189
+  },
+  {
+   "type": "file",
+   "id": "reverse-whoosh-medium-strong",
+   "at": 7.68,
+   "gain": 1.884
+  },
+  {
+   "type": "whoosh",
+   "at": 7.05,
+   "gain": 0.4,
+   "lo": 80,
+   "hi": 1200,
+   "len": 0.62
+  },
+  {
+   "type": "file",
+   "id": "cinematic-drum-massive",
+   "at": 7.68,
+   "gain": 1.884,
+   "cut": 1.35
+  },
+  {
+   "type": "file",
+   "id": "impact-deep-hard",
+   "at": 7.68,
+   "gain": 2.113
+  },
+  {
+   "type": "boom",
+   "at": 7.69,
+   "gain": 0.45
+  },
+  {
+   "type": "file",
+   "id": "props-splash",
+   "at": 7.7,
+   "gain": 2.371,
+   "rate": 0.85
+  },
+  {
+   "type": "burst",
+   "at": 7.68,
+   "gain": 0.5,
+   "lo": 350,
+   "hi": 7500,
+   "len": 0.75
+  },
+  {
+   "type": "file",
+   "id": "mechanical-switch-heavy",
+   "at": 8.13,
+   "gain": 1.884
+  },
+  {
+   "type": "file",
+   "id": "digital-power-down",
+   "at": 8.14,
+   "gain": 1.884
+  },
+  {
+   "type": "file",
+   "id": "faller-1s-soft",
+   "at": 8.15,
+   "gain": 0.75
+  },
+  {
+   "type": "hum",
+   "at": 8.8,
+   "gain": 0.08,
+   "len": 2.5
+  },
+  {
+   "type": "file",
+   "id": "shimmer-medium-soft",
+   "at": 8.95,
+   "gain": 0.841
+  },
+  {
+   "type": "ambience",
+   "at": 8.6,
+   "gain": 0.035,
+   "lo": 1500,
+   "hi": 8000,
+   "len": 3.2
+  },
+  {
+   "type": "file",
+   "id": "props-drip",
+   "at": 9.7,
+   "gain": 0.335
+  },
+  {
+   "type": "file",
+   "id": "click-button-firm",
+   "at": 11.2,
+   "gain": 4.732
+  },
+  {
+   "type": "file",
+   "id": "mechanical-latch-light",
+   "at": 11.2,
+   "gain": 1.334
+  },
+  {
+   "type": "beep",
+   "at": 11.28,
+   "gain": 0.15,
+   "len": 0.085
+  },
+  {
+   "type": "file",
+   "id": "mechanical-lock-heavy",
+   "at": 11.36,
+   "gain": 1.496
+  },
+  {
+   "type": "beep",
+   "at": 11.72,
+   "gain": 0.15,
+   "len": 0.085
+  },
+  {
+   "type": "file",
+   "id": "digital-power-up",
+   "at": 11.75,
+   "gain": 1.496
+  },
+  {
+   "type": "file",
+   "id": "whoosh-medium-soft",
+   "at": 11.85,
+   "gain": 1.189
+  },
+  {
+   "type": "ambience",
+   "at": 12.0,
+   "gain": 0.045,
+   "lo": 1200,
+   "hi": 9000,
+   "len": 3.0
+  },
+  {
+   "type": "file",
+   "id": "riser-1s-soft",
+   "at": 12.5,
+   "gain": 0.841
+  },
+  {
+   "type": "file",
+   "id": "boom-hit-medium",
+   "at": 12.5,
+   "gain": 1.884
+  },
+  {
+   "type": "beat",
+   "at": 12.5,
+   "gain": 0.28,
+   "bpm": 120,
+   "len": 4.9
+  },
+  {
+   "type": "pad",
+   "at": 12.4,
+   "gain": 0.08,
+   "len": 5.0
+  },
+  {
+   "type": "boom",
+   "at": 12.5,
+   "gain": 0.3
+  },
+  {
+   "type": "boom",
+   "at": 15.03,
+   "gain": 0.25
+  },
+  {
+   "type": "file",
+   "id": "swish-soft",
+   "at": 12.68,
+   "gain": 0.668
+  },
+  {
+   "type": "file",
+   "id": "swish-soft",
+   "at": 13.13,
+   "gain": 0.531
+  },
+  {
+   "type": "file",
+   "id": "tone-step-2",
+   "at": 13.72,
+   "gain": 0.473
+  },
+  {
+   "type": "file",
+   "id": "mechanical-switch-light",
+   "at": 13.033,
+   "gain": 0.841
+  },
+  {
+   "type": "file",
+   "id": "mechanical-switch-light",
+   "at": 13.433,
+   "gain": 0.841
+  },
+  {
+   "type": "file",
+   "id": "mechanical-switch-light",
+   "at": 13.967,
+   "gain": 0.841
+  },
+  {
+   "type": "file",
+   "id": "mechanical-switch-light",
+   "at": 14.367,
+   "gain": 0.841
+  },
+  {
+   "type": "file",
+   "id": "reverse-whoosh-short-soft",
+   "at": 15.02,
+   "gain": 1.679
+  },
+  {
+   "type": "file",
+   "id": "boom-hit-strong",
+   "at": 15.03,
+   "gain": 1.496
+  },
+  {
+   "type": "file",
+   "id": "tone-step-1",
+   "at": 15.17,
+   "gain": 0.668
+  },
+  {
+   "type": "file",
+   "id": "tone-ding-mid",
+   "at": 15.52,
+   "gain": 0.944
+  },
+  {
+   "type": "file",
+   "id": "shimmer-short-soft",
+   "at": 15.54,
+   "gain": 0.668
+  },
+  {
+   "type": "file",
+   "id": "tone-step-3",
+   "at": 15.82,
+   "gain": 0.422
+  },
+  {
+   "type": "file",
+   "id": "tone-step-4",
+   "at": 16.12,
+   "gain": 0.596
+  },
+  {
+   "type": "file",
+   "id": "tone-step-5",
+   "at": 16.32,
+   "gain": 0.422
+  }
+ ],
+ "grade": {
+  "glow": 0.55,
+  "contrast": 1.1,
+  "gamma": 1.02,
+  "saturation": 1.18,
+  "rs": -0.06,
+  "gs": 0,
+  "bs": 0.09,
+  "rm": -0.045,
+  "bm": 0.06,
+  "rh": 0.02,
+  "bh": 0,
+  "crf": 16
+ },
+ "drive": 1.8,
+ "knee": 2.2,
+ "flashes": [
+  333,
+  334,
+  339,
+  346,
+  352
+ ],
+ "dark": [
+  [
+   244,
+   338
+  ]
+ ]
+}

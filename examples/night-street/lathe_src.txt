@@ -1,0 +1,4 @@
+def lathe(name, rz, m, parent=None, loc=(0, 0, 0), sx_=1, sy_=1, n_=32):
+    v = [(r_*sx_*math.cos(i/n_*math.tau), r_*sy_*math.sin(i/n_*math.tau), z) for r_, z in rz for i in range(n_)]
+    f = [(k*n_+i, k*n_+(i+1) % n_, (k+1)*n_+(i+1) % n_, (k+1)*n_+i) for k in range(len(rz)-1) for i in range(n_)]+[tuple(range((len(rz)-1)*n_, len(rz)*n_))]
+    o = mesh(name, v, f, m, 45, parent); o.location = loc; return o
