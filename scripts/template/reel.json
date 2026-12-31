@@ -1,0 +1,21 @@
+{
+  "fps": 30, "width": 1080, "height": 1920, "end_frame": 150,
+  "cuts": [46, 101], "no_blur": [45, 46, 100, 101],
+  "captions": [
+    {"from": 0.0, "to": 1.45, "y": 420, "text": "Your charger does this\n[every single night](#FF9B1E)"},
+    {"from": 1.55, "to": 3.25, "y": 420, "text": "One tiny [3D-printed clip](#4AD2FF)"},
+    {"from": 3.4, "to": 5.0, "y": 420, "text": "It [stays put](#6AFF5C)"},
+    {"from": 3.55, "to": 5.0, "y": 1530, "size": 92, "text": "Your price · yourshop.com"}
+  ],
+  "sound": [
+    {"type": "ambience", "at": 0, "len": 1.5, "gain": 0.06},
+    {"type": "slide", "at": 0.45, "len": 0.6, "gain": 0.2},
+    {"type": "whoosh", "at": 1.1, "len": 0.6, "gain": 0.45},
+    {"type": "pad", "at": 1.5, "len": 1.9, "gain": 0.13},
+    {"type": "beat", "at": 1.5, "len": 3.2, "gain": 0.34, "bpm": 124},
+    {"type": "click", "at": 3.4, "gain": 0.7},
+    {"type": "boom", "at": 3.4, "gain": 0.6},
+    {"type": "chime", "at": 3.55, "len": 0.6, "gain": 0.2}
+  ],
+  "grade": {"glow": 0.45, "contrast": 1.03, "gamma": 1.06, "saturation": 1.1}
+}
