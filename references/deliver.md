@@ -10,7 +10,7 @@
 - Do price, spelling, currency sign and web address match the shop?
 - Does the first frame work as a cover?
 
-You can't hear the sound. `check` only shows it exists and isn't silent, so say exactly that.
+You can't hear the sound. `check` only shows it exists and how loud it is, so say exactly that.
 
 ## Hand-over message
 

@@ -24,13 +24,15 @@ Units: 1 = 1 cm. x right, y away from the camera, z up. Split a big project into
 | `only_light([lamps], [objs])` | light linking: rim light on the product only |
 | `move(o, frame, loc, rot, scale)`, `key(...)`, `insert(...)`, `interp('LINEAR')` | animation |
 | `glass(0..1, frame)` | turns every `xray` material see-through |
+| `scatter(name, [variants], points, rot, size, idx)` | procedural instancing: thousands of copies of a few variants (windows, leaves, drops, cars) |
+| `glow(name, colour, strength, rand=, off=, cool=)` | lamp and window material; every scattered copy differs in brightness and colour, some stay dark |
 | `mirror_floor`, `backdrop`, `world(hdri=)`, `air(...)` | true reflection, studio sweep, sky, haze |
 
 Textures and sky are generated, so nothing needs a licence.
 
 ## 3. Order of realism
 
-What a viewer notices, in the order it pays off:
+What a viewer notices, in the order it pays off (`realism.md` has the step by step version for whole scenes):
 
 1. **Right proportions**, taken from several real photos of the real thing. Nothing below rescues a wrong shape.
 2. **Bevels on every edge.** Real edges catch light; razor edges say CGI.
@@ -48,7 +50,10 @@ Fine grain disappears in wide shots on a phone. Spend texture time on the close-
 - **X-ray:** housing materials get `xray=True`, internals (spring, circuit board) are shown only in that shot, and `glass()` fades in over about 14 frames. Edges glow, faces nearly vanish. Tell the user the internals are illustrative.
 - **Hologram scan:** product floating above `mirror_floor`, a thin glowing ring lying *flat* (upright rings make a messy figure of eight in the reflection). Give a dark product its own strong key and rim through `only_light`; the first version of this shot is nearly always too dark.
 - **Dive from outside to inside:** one camera path. Let its height shrink by a constant ratio per frame, not a constant distance, so the zoom feels even. Aim blends from skyline to roof to dashboard. Objects in the way disappear only after the camera has passed them.
-- **End card:** cream sweep, two copies of the product, large soft key, slow turn, no hologram.
+- **Suit-up:** the parts chase the falling product, then dock one by one in slow motion, each with its own sound: soft part, metal frame, screws one after the other, strap. Slow the world, not the camera.
+- **One-take fall:** camera and product share one path, so there is no cut from roof to mid-air. Cut only just before the impact.
+- **Blackout proof:** for anything that glows. Impact, the city loses power outwards from that point, only the product's light is left, then the car's unlock flash brings the light back.
+- **End card:** cream sweep, or wet black stone with a matte dark wall for a night reel; two copies of the product, large soft key, slow turn, no hologram.
 
 ## 5. Camera
 
@@ -73,8 +78,10 @@ If haze washes the picture out, lower the density before touching the light.
 - **Long Windows paths** (over 260 characters) fail with strange errors. Use a short project folder.
 - **Boolean, bevel, then scale:** apply sizes in the mesh, not through object scale, or bevels stretch.
 - **Old test frames** in the same folder mix with new ones in the sheet. Use a new `--out` folder per test.
+- **White rectangles in the floor** are your own area lamps mirrored in it. `lamp.visible_glossy = False`.
+- **One see-through frame at a cut** is motion blur; put both sides of the cut in `no_blur`.
 - **A new light can break old shots.** After any lighting or material change, test one frame of *every* shot.
 
 ## 8. Speed
 
-`--scale 50 --samples 24` for tests, `--samples 48` for the final; the denoiser does the rest. On an RTX 4060 laptop the table-top sample took about 1.3 s per full frame and the car example about 11 s. Always measure a full-quality frame before promising a time, and add a margin for one re-render. Volumes and glass are the slow parts. Don't run two GPU renders at once. The computer has to stay awake and plugged in; say so.
+`--scale 50 --samples 24` for tests, `--samples 48` for the final; the denoiser does the rest. On an RTX 4060 laptop the table-top sample took about 1.3 s per full frame and the car example about 11 s. Always measure a full-quality frame before promising a time, and add a margin for one re-render. Volumes and glass are the slow parts. Don't run two GPU renders at once. The computer has to stay awake and plugged in; say so. Rain with motion blur can take most of a frame's time; see `realism.md` for the fix.
