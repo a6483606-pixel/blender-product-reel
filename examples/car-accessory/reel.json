@@ -1,0 +1,60 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "end_frame": 486,
+ "cuts": [
+  222,
+  299,
+  327,
+  362,
+  427
+ ],
+ "no_blur": [
+  221,
+  222
+ ],
+ "grade": {
+  "glow": 0.45,
+  "contrast": 1.03,
+  "gamma": 1.1,
+  "saturation": 1.1
+ },
+ "captions": [
+  {"from": 0.0, "to": 2.13, "y": 590, "text": "SUV owners\nknow this pain"},
+  {"from": 2.13, "to": 3.23, "y": 590, "text": "Engine OFF.\n[Every. Single. Signal.](#FF9B1E)"},
+  {"from": 3.83, "to": 5.23, "y": 300, "text": "Because of [this button](#FF9B1E)"},
+  {"from": 5.63, "to": 7.3, "y": 245, "text": "One tiny [3D-printed clip](#4AD2FF)"},
+  {"from": 7.57, "to": 8.77, "y": 330, "text": "Slides in"},
+  {"from": 8.83, "to": 9.87, "y": 330, "text": "Holds it [down](#4AD2FF)"},
+  {"from": 9.97, "to": 10.83, "y": 330, "text": "Start the car"},
+  {"from": 11.13, "to": 12.0, "y": 330, "text": "Auto-stop stays [OFF](#FF9B1E)"},
+  {"from": 12.07, "to": 14.2, "y": 600, "text": "No more [signal cut-offs](#6AFF5C)"},
+  {"from": 12.13, "to": 14.2, "y": 1485, "x": 640, "size": 96, "text": "₹000 · pack of 2"},
+  {"from": 12.13, "to": 14.2, "y": 1590, "x": 640, "size": 58, "text": "Link in bio · @yourshop"},
+  {"from": 14.43, "to": 16.2, "y": 290, "size": 118, "plain": true, "color": "#181A1E", "text": "ISG Clip"},
+  {"from": 14.43, "to": 16.2, "y": 385, "size": 58, "plain": true, "color": "#181A1E", "text": "for your SUV"},
+  {"from": 14.27, "to": 16.2, "y": 1365, "size": 100, "plain": true, "color": "#181A1E", "text": "₹000 · pack of 2"},
+  {"from": 14.4, "to": 16.2, "y": 1480, "size": 58, "plain": true, "color": "#181A1E", "text": "Buy now: [yourshop.com](#C85014)"},
+  {"from": 14.57, "to": 16.2, "y": 1565, "size": 54, "plain": true, "color": "#181A1E", "text": "or tap the link in bio"}
+ ],
+ "sound": [
+  {"type": "engine", "at": 0, "gain": 0.3, "rpm": [[0, 14], [1.2, 27], [1.75, 27], [2.2, 0], [10.2, 0], [10.6, 42], [11.2, 28], [12.4, 28], [13.2, 58], [14.2, 66], [14.5, 0]]},
+  {"type": "ambience", "at": 0, "len": 1.6, "gain": 0.28, "lo": 60, "hi": 700},
+  {"type": "ambience", "at": 1.2, "len": 3.6, "gain": 0.07},
+  {"type": "ambience", "at": 12, "len": 2.5, "gain": 0.07},
+  {"type": "whoosh", "at": 0.15, "len": 1.5, "gain": 0.7, "lo": 120, "hi": 3200},
+  {"type": "boom", "at": 1.46, "gain": 0.45},
+  {"type": "chime", "at": 2.12, "len": 0.16, "gain": 0.18, "notes": [740, 1110]},
+  {"type": "whoosh", "at": 3.2, "len": 1.75, "gain": 0.55},
+  {"type": "pad", "at": 4.9, "len": 5, "gain": 0.13},
+  {"type": "beat", "at": 4.967, "len": 10, "gain": 0.32, "bpm": 124},
+  {"type": "slide", "at": 8.083, "len": 0.75, "gain": 0.16},
+  {"type": "click", "at": 8.833, "gain": 0.75},
+  {"type": "boom", "at": 8.833, "gain": 0.75},
+  {"type": "click", "at": 10.233, "gain": 0.4},
+  {"type": "chime", "at": 11.167, "len": 0.35, "gain": 0.2, "notes": [988, 1318]},
+  {"type": "whoosh", "at": 13.95, "len": 0.5, "gain": 0.4},
+  {"type": "chime", "at": 14.55, "len": 0.5, "gain": 0.22}
+ ]
+}
