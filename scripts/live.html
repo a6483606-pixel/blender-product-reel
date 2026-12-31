@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><title>Live render</title>
+<style>body{margin:0;background:#111;color:#eee;font:16px system-ui,sans-serif;text-align:center}img{height:78vh;border-radius:10px;margin-top:10px}#b{width:300px;height:8px;background:#333;margin:10px auto;border-radius:4px}#f{height:100%;background:#1e9bff;border-radius:4px;width:0}button{padding:8px 16px;margin:4px;font-size:15px}</style>
+<img id=i alt="Latest rendered frame"><div id=t>Loading…</div><div id=b><div id=f></div></div><button id=l>Show latest frame</button><button id=p>Play what's done</button>
+<script>
+let n=0,E=0,play=false,c=1;const $=x=>document.getElementById(x),src=k=>'frames/f'+String(k).padStart(4,'0')+'.png';
+const has=async k=>(await fetch(src(k),{method:'HEAD',cache:'no-store'})).ok;
+async function poll(){try{if(!E)E=(await(await fetch('reel.json')).json()).end_frame;while(n<E&&await has(n+1))n++;
+$('t').textContent=n>=E?'All '+E+' frames done':'Frame '+n+' of '+E+' done';$('f').style.width=100*n/E+'%';if(!play&&n)$('i').src=src(n)}catch(e){$('t').textContent='Viewer lost connection'}setTimeout(poll,3000)}
+function step(){if(!play)return;const m=new Image();m.onload=()=>{if(!play)return;$('i').src=m.src;c=c+3>n?1:c+3;setTimeout(step,90)};m.onerror=()=>{c=1;setTimeout(step,300)};m.src=src(c)}
+$('p').onclick=()=>{if(!play){play=true;c=1;step()}};$('l').onclick=()=>{play=false;if(n)$('i').src=src(n)};poll()
+</script>
